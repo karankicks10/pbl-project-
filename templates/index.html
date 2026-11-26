@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Find Your Doctor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">✚ MediCare</a>
+        <nav>
+            <a href="/" class="nav-link active">Home</a>
+            <a href="#find-doctor" class="nav-link">Find Doctors</a>
+            <a href="#about" class="nav-link">About Us</a>
+        </nav>
+        <a href="#find-doctor" class="nav-button">Get Started ↗</a>
+    </header>
+
+    <main class="hero">
+        <div class="slide active"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="overlay"></div>
+
+        <section class="hero-content">
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                YOUR HEALTH, OUR PRIORITY
+            </div>
+
+            <h1>
+                Better Care.<br>
+                <span>Better Life.</span>
+            </h1>
+
+            <p class="hero-text">
+                Find the right medical specialist for your healthcare needs.
+                Your journey towards better health starts here.
+            </p>
+
+            <form
+                class="search-card"
+                id="find-doctor"
+                action="/"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+                <div class="form-heading">
+                    <div>
+                        <h2>Find Your Doctor</h2>
+                        <p>Search manually or upload a prescription</p>
+                    </div>
+                    <span class="form-icon">✚</span>
+                </div>
+
+                <label for="problem">Medical specialty</label>
+                <select id="problem" name="problem">
+                    <option value="">Choose a specialty (optional for upload)</option>
+                    <option value="heart">Heart &amp; Cardiology</option>
+                    <option value="skin">Skin &amp; Dermatology</option>
+                    <option value="bones">Bones &amp; Orthopedics</option>
+                    <option value="eyes">Eye Care</option>
+                    <option value="general">General Physician</option>
+                </select>
+
+                <label for="city">Your city</label>
+                <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    placeholder="Enter your city (e.g. Lucknow)"
+                >
+
+                <div class="prescription-upload">
+                    <h3>📄 Upload Your Prescription</h3>
+                    <p>Choose a clear prescription image to extract its text.</p>
+
+                    <label for="prescription" class="upload-label">
+                        Choose prescription image
+                    </label>
+
+                    <input
+                        type="file"
+                        id="prescription"
+                        name="prescription"
+                        accept=".png,.jpg,.jpeg,.webp"
+                    >
+
+                    <p class="upload-note">
+                        Supported formats: JPG, PNG, WEBP. Maximum size: 5 MB.
+                    </p>
+                </div>
+
+                <button type="submit" class="search-button">
+                    Search / Upload Prescription <span>→</span>
+                </button>
+            </form>
+
+            <div class="trust-note">
+                <span>✓</span>
+                Specialty-based matching · Prescription text extraction
+            </div>
+        </section>
+
+        <div class="slider-controls">
+            <button type="button" id="prev-slide" aria-label="Previous image">←</button>
+            <div class="slide-dots">
+                <button type="button" class="dot active" aria-label="Slide 1"></button>
+                <button type="button" class="dot" aria-label="Slide 2"></button>
+                <button type="button" class="dot" aria-label="Slide 3"></button>
+            </div>
+            <button type="button" id="next-slide" aria-label="Next image">→</button>
+        </div>
+
+        <div class="slide-caption">
+            <span>01 / 03</span>
+            <span>CARE THAT MOVES YOU FORWARD</span>
+        </div>
+    </main>
+
+    <section class="about-section" id="about">
+        <span class="section-label">HEALTHCARE, MADE SIMPLE</span>
+        <h2>Your health journey starts with the right specialist.</h2>
+        <p>
+            Explore doctor recommendations by medical specialty and city.
+            This student project is a prototype and does not provide a medical diagnosis.
+        </p>
+    </section>
+
+    <script>
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+        const caption = document.querySelector(".slide-caption span");
+        let currentSlide = 0;
+        let sliderTimer;
+
+        function showSlide(index) {
+            slides[currentSlide].classList.remove("active");
+            dots[currentSlide].classList.remove("active");
+
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+            dots[currentSlide].classList.add("active");
+            caption.textContent =
+                `0${currentSlide + 1} / 0${slides.length}`;
+        }
+
+        function startSlider() {
+            clearInterval(sliderTimer);
+            sliderTimer = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000);
+        }
+
+        document.getElementById("prev-slide").addEventListener("click", () => {
+            showSlide(currentSlide - 1);
+            startSlider();
+        });
+
+        document.getElementById("next-slide").addEventListener("click", () => {
+            showSlide(currentSlide + 1);
+            startSlider();
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener("click", () => {
+                showSlide(index);
+                startSlider();
+            });
+        });
+
+        startSlider();
+    </script>
+
+</body>
+</html>

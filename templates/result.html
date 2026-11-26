@@ -1,0 +1,130 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Results | MediCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">✚ MediCare</a>
+        <a href="/" class="nav-button">← Search Again</a>
+    </header>
+
+    <main class="hero">
+        <div class="slide active"></div>
+        <div class="overlay"></div>
+
+        <section class="hero-content" style="grid-template-columns: 1fr;">
+            <div>
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    DOCTOR SEARCH RESULTS
+                </div>
+
+                <h1>Find Your Doctor.<br><span>Make Informed Choices.</span></h1>
+
+                <p class="hero-text">
+                    Showing results for
+                    <strong>{{ specialty }}</strong> in
+                    <strong>{{ city }}</strong>.
+                </p>
+
+                {% if doctors %}
+                    <p class="result-count">
+                        {{ doctors|length }} demo doctor listing(s) found
+                    </p>
+
+                    <div class="doctor-list">
+                        {% for doctor in doctors %}
+                            <article class="search-card doctor-card">
+
+                                <div class="form-heading">
+                                    <div>
+                                        <h2>{{ doctor.name }}</h2>
+                                        <p>{{ doctor.specialty }}</p>
+                                    </div>
+                                    <span class="form-icon">✚</span>
+                                </div>
+
+                                <div class="doctor-info">
+                                    <p class="doctor-detail">
+                                        <strong>Hospital</strong>
+                                        <span>{{ doctor.hospital or "Not listed" }}</span>
+                                    </p>
+
+                                    <p class="doctor-detail">
+                                        <strong>Experience</strong>
+                                        <span>{{ doctor.experience or "Not verified" }}</span>
+                                    </p>
+
+                                    <p class="doctor-detail">
+                                        <strong>City</strong>
+                                        <span>{{ doctor.city or "Not listed" }}</span>
+                                    </p>
+                                </div>
+
+                                {% if doctor.profile_url and doctor.profile_url != "https://example.com" %}
+                                    <a class="nav-button doctor-link"
+                                       href="{{ doctor.profile_url }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        View Profile ↗
+                                    </a>
+                                {% else %}
+                                    <span class="demo-label">
+                                        Demo listing · Profile unavailable
+                                    </span>
+                                {% endif %}
+
+                            </article>
+                        {% endfor %}
+                    </div>
+
+                {% else %}
+                    <div class="search-card">
+                        <h2>No matching doctors found</h2>
+                        <p style="margin-top: 12px; line-height: 1.7;">
+                            Try another city or specialty. No matching
+                            listing is currently available in this demo database.
+                        </p>
+
+                        <a href="/" class="nav-button"
+                           style="display: inline-block; margin-top: 22px;">
+                            Search Again →
+                        </a>
+                    </div>
+                {% endif %}
+{% if extracted_text is defined %}
+    <div class="search-card" style="margin-top: 24px;">
+        <h2>📄 Prescription Text (OCR)</h2>
+
+        <p style="margin-top: 10px; line-height: 1.6;">
+            Text extracted from your uploaded image:
+        </p>
+
+        <pre style="white-space: pre-wrap; overflow-wrap: anywhere;
+                    margin-top: 16px; padding: 14px;
+                    border-radius: 8px; background: #f4f7f9;
+                    color: #222; font-family: inherit;">{{ extracted_text }}</pre>
+
+        <p style="margin-top: 12px; font-size: 13px; line-height: 1.6;">
+            Please verify the extracted text. OCR may misread medicine
+            names and dosages. Do not use it alone to make treatment decisions.
+        </p>
+    </div>
+{% endif %}
+                <p class="result-note">
+                    These are fictional demo listings, not verified medical
+                    recommendations. Verify a doctor's credentials and
+                    availability before making healthcare decisions.
+                </p>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
